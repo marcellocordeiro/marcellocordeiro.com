@@ -1,0 +1,74 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+  },
+  "files": {
+    "includes": ["**", "!!**/fixtures", "!!**/fixture", "!!**/dist"],
+  },
+  "formatter": {
+    "enabled": false, // oxfmt
+    "indentStyle": "space",
+    "lineWidth": 100,
+    "useEditorconfig": true,
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+    },
+    "domains": {
+      "astro": "all",
+      "project": "recommended",
+      "tailwind": "recommended",
+      "test": "recommended",
+      "types": "recommended",
+    },
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "off", // oxfmt
+      },
+    },
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": true,
+    },
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+    },
+  },
+  "tailwind": {
+    "attributes": ["class", "class:list", "className", "tw"],
+    "mergeFunctions": ["clsx", "cn", "tw"],
+    "variantFunctions": ["cva"],
+    "stylesheet": "./src/styles/global.css",
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedVariables": "off",
+            "noUnusedImports": "off",
+          },
+          "nursery": {
+            "noAstroComponentDefaultExport": "warn",
+            "noAstroConflictingSetDirectives": "warn",
+            "noAstroSetHtmlDirective": "warn",
+            "useAstroClientOnlyDirectiveValue": "warn",
+          },
+        },
+      },
+    },
+  ],
+}

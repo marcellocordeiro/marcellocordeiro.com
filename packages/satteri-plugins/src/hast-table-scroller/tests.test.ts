@@ -44,6 +44,7 @@ describe("satteri-hast-table-scroller", () => {
 `.trim();
 
     const html = await transform(input);
+
     expect(html).toBe(output);
   });
 });

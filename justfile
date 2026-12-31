@@ -9,7 +9,7 @@ default:
 # Lint the project
 [group("maintenance")]
 lint *ARGS:
-    pnpm lint:eslint
+    # pnpm lint:biome
     pnpm lint {{ ARGS }}
 
 # Format the project

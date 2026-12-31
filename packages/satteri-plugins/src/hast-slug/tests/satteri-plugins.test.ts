@@ -86,6 +86,7 @@ describe("satteri-hast-slug satteri-plugins", () => {
       hastPlugins: [satteriHastSlug()],
       features: { headingAttributes: true },
     });
+
     expect(html.trim()).toBe('<h2 id="custom">Hello World</h2>');
   });
 

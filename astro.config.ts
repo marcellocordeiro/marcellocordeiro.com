@@ -33,7 +33,7 @@ export default defineConfig({
         satteriMdastReadingTime(),
         satteriMdastMermaid(),
         satteriMdastMath(),
-        satteriMdastGithubAlerts({ properties: { className: [""] } }),
+        satteriMdastGithubAlerts(),
       ],
       hastPlugins: [
         satteriHastTableScroller(),
@@ -96,9 +96,6 @@ export default defineConfig({
       optimizedFallbacks: false,
     },
   ],
-  devToolbar: {
-    enabled: false,
-  },
   server: {
     port: 3000,
   },
